@@ -78,6 +78,16 @@ npm run dev
 
 打开终端输出的本地地址。运行 `npm run build` 可执行类型检查并重新生成单文件 `dist/index.html`。
 
+### 用 Docker 运行
+
+镜像把仓库中构建好的单文件页面交给 Nginx 静态托管，不需要 Node.js 或数据库：
+
+```sh
+docker compose up -d --build
+```
+
+打开 <http://localhost:8080>。端口可在 [docker-compose.yml](docker-compose.yml) 中修改。
+
 ## 数据与隐私
 
 - **保存和发布分开。** 新记录默认「仅自己」可见。编辑时可改为「本人和导师」或「实验室公开」，主动发布周报后读者才能看到这些内容。只要周报含有公开条目，成员也能看到手写的总结和下周计划。
@@ -138,4 +148,4 @@ LabTrace 使用 **Vue 3 组合式 API + TypeScript + Pinia**。Vue 组件按功�
 
 ## 许可
 
-项目尚未指定代码许可证。随仓库分发的 Source Serif 4 字体采用 [SIL Open Font License](src/fonts/OFL.txt)。
+项目采用 [MIT 许可证](LICENSE)。随仓库分发的 Source Serif 4 字体采用 [SIL Open Font License](src/fonts/OFL.txt)。

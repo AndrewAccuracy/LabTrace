@@ -1,0 +1,7 @@
+services:
+  labtrace:
+    build: .
+    image: labtrace:v0.1
+    ports:
+      - "8080:80"
+    restart: unless-stopped

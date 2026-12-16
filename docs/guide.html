@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LabTrace · 实验室科研手记与周报</title>
+    <style>
+      @font-face {
+        font-family: Source;
+        src: url(../src/fonts/source-serif-4-latin.woff2) format('woff2');
+        font-weight: 200 900;
+      }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ded9cb;
+        color: #392e23;
+        font:
+          16px/1.75 'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .sheet {
+        --accent: #aa430c;
+        --wash: #f6e4ce;
+        --line: #d9b894;
+        position: relative;
+        background: #f2efe4;
+        width: 210mm;
+        height: 296.8mm;
+        padding: 37px 48px 36px;
+        margin: 20px auto;
+        break-after: page;
+      }
+      .green {
+        --accent: #2c6246;
+        --wash: #e0e8d9;
+        --line: #a7bda8;
+        color: #21372c;
+      }
+      .sheet:last-child {
+        break-after: auto;
+      }
+      header,
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--accent);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+      }
+      header {
+        border-bottom: 1px solid var(--accent);
+        padding-bottom: 12px;
+      }
+      header b {
+        font:
+          850 25px/1 Source,
+          serif;
+        letter-spacing: -0.055em;
+      }
+      header span {
+        font-weight: 600;
+      }
+      footer {
+        position: absolute;
+        bottom: 32px;
+        left: 48px;
+        right: 48px;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      footer span:last-child {
+        font:
+          650 15px Source,
+          serif;
+      }
+      h1,
+      h2,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1,
+      h2,
+      .deck,
+      .serif {
+        font-family: Source, 'Songti SC', 'STSong', serif;
+      }
+      h1 {
+        font-size: 38px;
+        letter-spacing: 0.015em;
+        line-height: 1.34;
+        margin: 25px 0 10px;
+        font-weight: 800;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      h2 {
+        font-size: 21px;
+        line-height: 1.35;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .deck {
+        font-size: 19px;
+        line-height: 1.6;
+        font-weight: 500;
+      }
+      figure {
+        margin: 22px 0;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+      }
+      figcaption {
+        margin-top: 8px;
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--accent);
+      }
+      .cols,
+      .phones,
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+      }
+      .cols {
+        border-top: 1px solid var(--line);
+        padding-top: 19px;
+        margin-top: 20px;
+      }
+      .cols p {
+        font-size: 16px;
+        line-height: 1.78;
+      }
+      .note {
+        margin-top: 22px;
+        background: var(--wash);
+        border-left: 3px solid var(--accent);
+        padding: 14px 18px;
+        font-size: 15px;
+        line-height: 1.75;
+      }
+      .note strong {
+        color: var(--accent);
+      }
+      .phones {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin: 18px 8px 0;
+      }
+      .phones figure {
+        margin: 0;
+      }
+      .phones img {
+        border-radius: 12px;
+      }
+      .phones figcaption {
+        font-size: 14px;
+        text-align: center;
+        font-weight: 600;
+      }
+      .cover h1 {
+        font-size: 42px;
+        margin-top: 23px;
+      }
+      .cover h1 em {
+        font:
+          850 64px/0.95 Source,
+          serif;
+        display: block;
+        letter-spacing: -0.06em;
+        margin-bottom: 6px;
+      }
+      .cover figure {
+        margin: 15px 0;
+      }
+      .cover .cols {
+        margin-top: 13px;
+        padding-top: 13px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .cover .cols p {
+        font-size: 15px;
+      }
+      .cover .note {
+        margin-top: 18px;
+      }
+      .stats {
+        gap: 0;
+        border-top: 1px solid var(--accent);
+        border-bottom: 1px solid var(--accent);
+        margin: 27px 0 13px;
+        padding: 18px 0;
+      }
+      .stats section + section {
+        padding-left: 30px;
+        border-left: 1px solid var(--line);
+      }
+      .stats b {
+        font:
+          750 49px/1.35 Source,
+          serif;
+        color: var(--accent);
+        display: block;
+      }
+      .stats small {
+        display: block;
+        font-size: 14px;
+      }
+      .fine {
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        margin-top: 21px;
+        padding-top: 18px;
+        display: grid;
+        grid-template-columns: 60px 1fr;
+      }
+      .step > span {
+        font:
+          700 31px/1 Source,
+          serif;
+        color: var(--accent);
+      }
+      .step p {
+        font-size: 16px;
+      }
+      @media print {
+        body {
+          background: none;
+        }
+        .sheet {
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="sheet cover">
+      <header><b>LabTrace</b><span>实验室试用手册　 /　 2026 年 12 月</span></header>
+      <main>
+        <h1><em>LabTrace</em>从每天的手记到个人成长档案</h1>
+        <p class="deck">
+          一次实验、一个疑问、一条导师建议，过几个月，还能找到当时的来龙去脉吗？LabTrace
+          为小型大学实验室把这些内容按人、按周、按项目组织起来。
+        </p>
+        <figure>
+          <img src="dashboard-1390.png" alt="今日手记工作台" />
+          <figcaption>
+            今日手记　 /　 右侧日历可以回到某一天，左侧栏可切换项目、教师工作台和实验室管理。
+          </figcaption>
+        </figure>
+        <div class="cols">
+          <section>
+            <h2>学生记录</h2>
+            <p>记下实验和疑问，周末核对可见范围后再发布。</p>
+          </section>
+          <section>
+            <h2>老师跟进</h2>
+            <p>回看学生的历周进展，给本次周报写下建议。</p>
+          </section>
+          <section>
+            <h2>管理员维护</h2>
+            <p>分配指导老师、调整成员身份，了解实验室的 AI 用量和费用。</p>
+          </section>
+        </div>
+        <p class="note">
+          <strong>试用方式　</strong>打开 dist/index.html 即可体验。角色共用本机数据，请只用虚构内容。
+        </p>
+      </main>
+      <footer><span>单机交互原型　·　v0.1</span><span>01　/　06</span></footer>
+    </article>
+    <article class="sheet green">
+      <header><b>LabTrace</b><span>学生　 /　 记录与发布</span></header>
+      <main>
+        <h1>一份周报，<em>两种读者视角</em></h1>
+        <p class="deck">
+          Andrew
+          完成了图文检索实验。他愿意把方法分享给同学，也想单独问老师，长文本的召回率偏低，下一轮先试分段编码，还是更换编码器？
+        </p>
+        <div class="phones">
+          <figure>
+            <img src="editor-390.png" alt="问题只分享给导师" />
+            <figcaption>01　问题单独写成一条</figcaption>
+          </figure>
+          <figure>
+            <img src="preview-lab-390.png" alt="成员能看到三条记录" />
+            <figcaption>02　成员可读 3 条</figcaption>
+          </figure>
+          <figure>
+            <img src="report-390.png" alt="导师还可看到专属提问" />
+            <figcaption>03　导师可读 4 条</figcaption>
+          </figure>
+        </div>
+        <div class="cols">
+          <section>
+            <h2>平时先保存</h2>
+            <p>
+              实验方法选「实验室公开」，问题选「本人和导师」，私人备忘选「仅自己」。保存后只有本人能看到新内容。
+            </p>
+          </section>
+          <section>
+            <h2>周末再分享</h2>
+            <p>
+              进入「我的周报」，补上总结和计划，点「发布预览」核对两种视角。点「确认发布周报」后，两边同时更新。
+            </p>
+          </section>
+        </div>
+        <p class="note">
+          <strong>容易忽略的地方　</strong
+          >只要有实验室公开条目，成员也能读到手写的总结和计划。发布前检查一次，避免在总结里复述私密内容。
+        </p>
+      </main>
+      <footer><span>个人空间　·　我的周报</span><span>02　/　06</span></footer>
+    </article>
+    <article class="sheet green">
+      <header><b>LabTrace</b><span>教师　 /　 阅读与反馈</span></header>
+      <main>
+        <h1>老师如何<em>跟进一个问题</em></h1>
+        <p class="deck">
+          在「教师工作台」选周次和学生。浅绿色区块标出学生只想和导师讨论的内容。点「历周进展」，可以核对上一次实验做到哪一步。
+        </p>
+        <figure>
+          <img src="teacher-1390.png" alt="周明远老师批阅林知夏的周报" />
+          <figcaption>
+            教师工作台　 /　 图中周明远老师指导 4 名学生。本周 3 人已提交，其中 1 份已批阅。
+          </figcaption>
+        </figure>
+        <div class="cols">
+          <section>
+            <h2>给学生一条具体建议</h2>
+            <p>
+              发布后选中
+              Andrew，在「导师反馈」中写下“先固定编码器，比较截断和分段编码的效果”，再点「保存反馈」。
+            </p>
+          </section>
+          <section>
+            <h2>让反馈跟着发布版本走</h2>
+            <p>
+              学生在「我的周报」展开已发布周报即可回看。重新发布后，新版回到待批阅，原版反馈仍然保留。
+            </p>
+          </section>
+        </div>
+      </main>
+      <footer><span>师生专属反馈不会出现在周报广场</span><span>03　/　06</span></footer>
+    </article>
+    <article class="sheet">
+      <header><b>LabTrace</b><span>学生　 /　 成长档案</span></header>
+      <main>
+        <h1>几个月后，<em>怎样找回这次实验</em></h1>
+        <p class="deck">
+          记得大致日期，就从成长档案的日历找起。记得研究方向，就到项目空间筛选标签。一次记录可以关联多个项目，周报里仍只出现一次。
+        </p>
+        <figure>
+          <img src="archive-1390.png" alt="成长档案中的个人介绍、记录日历和时间线" />
+          <figcaption>
+            成长档案　 /　 编辑个人 README 介绍研究方向，点「只看里程碑」回顾关键的实验和决定。
+          </figcaption>
+        </figure>
+        <div class="cols">
+          <section>
+            <h2>按自己的习惯看日历</h2>
+            <p>
+              可以统一着色，也可以按记录数量显示深浅，或对他人隐藏。访客只能看到其有权阅读的记录。日历用于回顾，系统没有打卡排名。
+            </p>
+          </section>
+          <section>
+            <h2>沿着项目找回上下文</h2>
+            <p>
+              打开「多模态大模型研究」，按成员、月份、标签或里程碑筛选。项目负责归类，加入项目不会改变记录的可见范围。
+            </p>
+          </section>
+        </div>
+        <p class="note">
+          <strong>个人导出含私密内容　</strong>导出的 Markdown
+          包括个人介绍、已保存的记录、项目名称、标签、周总结和计划草稿。它不含导师反馈和完整发布历史，不能用来恢复全部数据。
+        </p>
+      </main>
+      <footer><span>成长档案　·　项目空间</span><span>04　/　06</span></footer>
+    </article>
+    <article class="sheet">
+      <header><b>LabTrace</b><span>管理员　 /　 成员与用量</span></header>
+      <main>
+        <h1>管理成员，<em>明确谁在指导谁</em></h1>
+        <p class="deck">
+          在「实验室管理」按姓名或研究方向搜索成员，调整身份和指导关系。原型中每名学生最多绑定一位老师，管理员可以模拟生成或撤销邀请码。
+        </p>
+        <figure>
+          <img src="admin-1390.png" alt="管理员调整身份和导师关系，查看用量和邀请" />
+          <figcaption>
+            实验室管理　 /　 右侧示例面板显示本月已用额度。点击「查看明细」可按成员查看输入和输出量。
+          </figcaption>
+        </figure>
+        <div class="cols">
+          <section>
+            <h2>换导师时保护旧记录</h2>
+            <p>
+              新导师可以查看学生过去公开的周报，原有的师生专属条目和反馈不会移交。毕业时解除原指导关系，个人记录仍然保留在本地。
+            </p>
+          </section>
+          <section>
+            <h2>先用示例数据核算费用</h2>
+            <p>
+              在「模型配置」调整月额度和单价，再到「AI 用量」查看费用变化。界面中的调用次数和 Token
+              数量均为模拟数据。
+            </p>
+          </section>
+        </div>
+        <p class="note">
+          <strong>演示边界　</strong
+          >当前没有真实注册和登录。界面禁用了服务地址和密钥输入，没有调用任何模型。身份切换用于体验流程，不能隔离不同用户的数据。
+        </p>
+      </main>
+      <footer><span>实验室管理　·　成员与邀请、AI 用量、模型配置</span><span>05　/　06</span></footer>
+    </article>
+    <article class="sheet green">
+      <header><b>LabTrace</b><span>部署规划　 /　 讨论清单</span></header>
+      <main>
+        <h1>正式试用前，<em>先解决长期保存</em></h1>
+        <p class="deck">
+          目前数据保存在当前浏览器里。单独把网页放到服务器上，成员依然无法共享记录。正式版需要统一的账号、权限和存储服务。
+        </p>
+        <div class="stats">
+          <section>
+            <small>十年新增文字正文</small><b>438 MB</b><small>每人每天约 2,000 个汉字</small>
+          </section>
+          <section>
+            <small>十年新增图片附件</small><b>219 GB</b><small>每人每天 3 张，每张约 1 MB</small>
+          </section>
+        </div>
+        <p class="fine">
+          按 20 人、每年 365 天、每个汉字约 3
+          字节估算。图片为未来支持附件后的假设用量。以上均未计历史版本、索引和备份，不能直接作为磁盘采购容量。
+        </p>
+        <div class="step">
+          <span>01</span>
+          <section>
+            <h2>先验证不同账号之间的可见范围</h2>
+            <p>
+              服务端核销邀请码，校验作者身份和指导关系。用独立账号交叉测试私人记录、周报预览、搜索和反馈。换导师、撤回分享和毕业之后，再分别检查一次。
+            </p>
+          </section>
+        </div>
+        <div class="step">
+          <span>02</span>
+          <section>
+            <h2>验证备份真的能恢复</h2>
+            <p>
+              拟用 Docker Compose 部署应用和
+              PostgreSQL，附件独立存放。数据库和附件备份到另一台设备，在隔离环境恢复，核对档案数、文件和访问权限。毕业导出需覆盖历次发布和反馈。
+            </p>
+          </section>
+        </div>
+        <div class="step">
+          <span>03</span>
+          <section>
+            <h2>最后按需接入 AI</h2>
+            <p>
+              先让成员确认哪些内容可以提交给模型，再由服务端保管密钥并统计实际用量。即使没有模型，写手记、交周报和批阅也应正常工作。
+            </p>
+          </section>
+        </div>
+        <p class="note">
+          <strong>建议在组会上确认　</strong
+          >谁负责维护服务器和异机备份？是否有联合指导的学生？毕业后本人还能访问哪些内容？这三项会影响第一版的部署和权限设计。
+        </p>
+      </main>
+      <footer><span>部署建议　·　以上服务尚未接入当前原型</span><span>06　/　06</span></footer>
+    </article>
+  </body>
+</html>

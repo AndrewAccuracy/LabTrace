@@ -1,0 +1,235 @@
+/* 基础页面的窄屏适配与周总结排版。通过 styles/index.css 按顺序加载。 */
+@media (max-width: 1190px) {
+  .app {
+    --rail: 202px;
+  }
+  .dashboard,
+  .stack {
+    gap: 16px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .wrap {
+    padding: 20px 2.5%;
+  }
+  aside {
+    padding: 0 10px;
+  }
+  .hero {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 1010px) {
+  aside {
+    display: none;
+  }
+  .menu aside {
+    display: flex;
+    width: 227px;
+  }
+  .menu .shade {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+  }
+  main {
+    margin: 0;
+  }
+}
+@media (max-width: 795px) {
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+  }
+  .heat {
+    max-width: 420px;
+  }
+  .hero {
+    min-height: 138px;
+  }
+  .greeting h1 {
+    font-size: 25px;
+  }
+  .greeting .flex {
+    font-size: 13px;
+  }
+}
+@media (max-width: 580px) {
+  header {
+    height: 56px;
+    padding: 0 13px;
+    gap: 9px;
+  }
+  .search {
+    min-width: 0;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .search .lucide {
+    width: 19px;
+    height: 19px;
+  }
+  .search span,
+  kbd,
+  .crumb,
+  .divider {
+    display: none;
+  }
+  .wrap {
+    padding: 14px 12px;
+  }
+  .hero {
+    min-height: 132px;
+    border-radius: 13px;
+    padding: 19px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .greeting h1 {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .greeting .flex {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .hero:after {
+    background: linear-gradient(
+      155deg,
+      var(--sky) 9%,
+      color-mix(in srgb, var(--sky) 85%, transparent) 44%,
+      transparent 75%
+    );
+  }
+  .mountains {
+    width: 146%;
+    left: -46%;
+    height: 86%;
+    top: 14%;
+  }
+  .hero .write {
+    font-size: 13px;
+    padding: 8px 11px;
+    gap: 4px;
+  }
+  .card {
+    border-radius: 13px;
+    padding: 15px;
+  }
+  .stack,
+  .dashboard {
+    gap: 14px;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  h2 {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .weektitle {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .switch {
+    font-size: 12px;
+    gap: 1px;
+  }
+  .switch button {
+    width: 23px;
+  }
+  .switch .tiny {
+    padding: 0 6px;
+    margin-left: 4px;
+  }
+  .week {
+    gap: 2px;
+    margin-top: 9px;
+    padding-bottom: 13px;
+  }
+  .week > button b {
+    font-size: 16px;
+  }
+  .week > button span {
+    font-size: 12px;
+  }
+  .row {
+    gap: 9px;
+    padding: 13px 0;
+  }
+  .fill > strong {
+    font-size: 14px;
+  }
+  .row small {
+    font-size: 12px;
+  }
+  .entry > small {
+    flex-direction: column;
+    align-items: end;
+    gap: 3px;
+    font-size: 11px;
+  }
+  .tile {
+    width: 35px;
+    height: 35px;
+  }
+  .link {
+    font-size: 12px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .tabs button {
+    padding: 6px 8px;
+  }
+  .sheet {
+    padding: 17px;
+  }
+  .toast {
+    font-size: 12px;
+  }
+}
+.weekly {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+@media (max-width: 580px) {
+  .weektitle h2 {
+    font-size: 14px;
+  }
+  .switch {
+    font-size: 11px;
+  }
+  .weektitle .lucide[width='24'] {
+    width: 16px;
+  }
+}
+.buffer {
+  min-height: 23px;
+}
+.pagetitle h1 {
+  overflow-wrap: anywhere;
+}
+.sheet .row,
+.sheet .prose,
+.sheet h3 {
+  overflow-wrap: anywhere;
+}
+.sheet .prose,
+.readme {
+  overflow-x: auto;
+}
+@media (max-width: 580px) {
+  .sheet form {
+    gap: 12px;
+  }
+  .sheet textarea {
+    max-height: 175px;
+  }
+  .hero .write {
+    flex-shrink: 0;
+  }
+}

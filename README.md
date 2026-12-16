@@ -2,7 +2,7 @@
 
 **面向大学实验室的科研记录与周报系统。** 学生用 Markdown 记录每天的实验、阅读和疑问，周末从这些记录中整理周报。导师可以跟进同一个问题，组员可以按项目查找过去的尝试，学生也能逐步积累自己的科研成长档案。
 
-[快速开始](#快速开始) · [图文操作指南](docs/walkthrough.md) · [试用手册 PDF](output/pdf/LabTrace-Guide.pdf) · [开发路线图](#开发路线图) · [技术设计](docs/design.md)
+[快速开始](#快速开始) · [图文操作指南](docs/walkthrough.md) · [试用手册 PDF](output/pdf/LabTrace-Guide.pdf) · [代码导航](#代码导航) · [开发路线图](#开发路线图) · [技术设计](docs/design.md)
 
 > [!IMPORTANT]
 > **v0.1 是可离线运行的单机原型。** 当前用虚构成员演示学生、教师和管理员的工作流程。数据只保存在当前浏览器，尚无登录、跨设备同步或服务端权限隔离。请用示例数据体验。
@@ -67,7 +67,7 @@ LabTrace 以**一条科研记录**为基本单位，让同一次尝试可以从�
 
 ### 从源码运行
 
-已在 Node.js 24、npm 11 和 Chromium 下验证。前端使用 Vue 3、TypeScript、Vite 和 markdown-it。
+已在 Node.js 24、npm 11 和 Chromium 下验证。当前应用和文档工具均使用 Node.js，无需配置 Python、数据库或模型服务。
 
 ```sh
 git clone https://github.com/AndrewAccuracy/LabTrace.git
@@ -103,13 +103,30 @@ npm run dev
 - 为**项目交接**整理一份可检索的知识库，收录成员主动分享的实验方法、失败原因和关键结论。
 - 提供**可选的 AI 写作辅助**，按实际 Token 用量控制费用。作者选择可以交给模型的内容，核对周报或年度总结草稿后再发布。
 
+## 代码导航
+
+LabTrace 使用 **Vue 3 组合式 API + TypeScript + Pinia**。Vue 组件按功能分目录，Pinia 管理跨页面状态，独立的 TypeScript 函数处理发布和阅读规则。Vite 将应用打包成一个离线 HTML 文件。
+
+第一次改代码可以从[源码导读](src/README.md)开始。下表按任务列出入口，点开目录里的 README 可以找到具体用法、数据流和验证步骤。
+
+| 我想改什么 | 从哪里开始 |
+| --- | --- |
+| 侧栏、页面切换、快捷键和弹窗 | [应用入口](src/app/README.md) |
+| 工作台、写记录、搜索和项目筛选 | [手记首页](src/features/journal/README.md) · [记录](src/features/records/README.md) · [项目](src/features/projects/README.md) |
+| 周报发布、导师反馈和个人导出 | [周报](src/features/reports/README.md) · [教师工作台](src/features/teacher/README.md) · [成长档案](src/features/archive/README.md) |
+| 成员、指导关系和 AI 费用试算 | [实验室管理](src/features/admin/README.md) |
+| 数据结构、阅读规则和跨页状态 | [业务规则](src/domain/README.md) · [Pinia 状态](src/stores/README.md) |
+| 本地存档、草稿、旧数据兼容 | [存储与迁移](src/storage/README.md) |
+| Markdown、日历、配色和移动端布局 | [共用组件](src/shared/README.md) · [样式](src/styles/README.md) |
+| 回归测试、更新截图和生成手册 | [测试](tests/README.md) · [文档工具](scripts/README.md) |
+
 ## 开发与测试
 
-核心数据结构和阅读规则位于 [src/core.ts](src/core.ts)。个人工作区从 [App.vue](src/App.vue) 和 [Journal.vue](src/Journal.vue) 进入，教师与管理界面分别位于 [Teacher.vue](src/Teacher.vue) 和 [Admin.vue](src/Admin.vue)。
+以下命令在项目根目录运行。修改界面后用 `npm run dev` 预览，交付前用 `npm run test:ui` 生成新版本并验证主要流程。
 
 | 命令 | 用途 |
 | --- | --- |
-| `npm test` | 测试周序、发布版本、指导关系、可见范围和本地数据迁移 |
+| `npm test` | 测试周序、发布版本、指导关系、可见范围、本地存储兼容和文档导航 |
 | `npx playwright install chromium` | 首次运行浏览器测试或生成 PDF 前，安装缺少的 Chromium |
 | `npm run test:ui` | 构建并在桌面和手机两种视口下测试记录、发布、批阅、导出与管理流程 |
 | `SHOTS=1 npm run test:ui` | 使用固定示例周更新文档截图 |

@@ -1,0 +1,14 @@
+/* 全局样式入口。保持主题、基础界面、期刊版、工作区的层叠顺序。 */
+@import './theme.css';
+@import './base.css';
+@import './shell.css';
+@import './lists.css';
+@import './forms.css';
+@import './responsive.css';
+@import './journal.css';
+@import './issue.css';
+@import './issue-mobile.css';
+@import './desks.css';
+@import './admin.css';
+@import './teacher.css';
+@import './desk-mobile.css';

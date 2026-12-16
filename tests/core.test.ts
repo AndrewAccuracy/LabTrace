@@ -1,7 +1,7 @@
+/* 业务规则回归。运行 npm test 检查周序、发布快照、阅读范围和指导关系。 */
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  seed,
   snapshot,
   latest,
   weekNo,
@@ -12,11 +12,12 @@ import {
   publicReports,
   mentorReports,
   changeRole,
-  migrateState,
   feedbackFor,
   reviewKey,
   supervised,
-} from '../src/core.ts'
+} from '../src/domain/index.ts'
+import { seed } from '../src/storage/seed.ts'
+import { migrateState } from '../src/storage/local.ts'
 const day = '2026-12-15'
 test('周一为周首，跨年沿用 ISO 周序', () => {
   assert.equal(start('2027-01-03'), '2026-12-28')

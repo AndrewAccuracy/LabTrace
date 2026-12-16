@@ -1,3 +1,4 @@
+/* 图文手册生成器。运行 npm run guide，将 docs/guide.html 和现有截图打印为 PDF。 */
 import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'

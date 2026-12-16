@@ -1,3 +1,4 @@
+/* 桌面与手机流程回归。通过 npm run test:ui 执行，SHOTS=1 时同步更新示例截图。 */
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'

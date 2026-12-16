@@ -1,0 +1,255 @@
+/* 周次切换、学生列表、批阅和历史反馈。通过 styles/index.css 按顺序加载。 */
+.teacher-week {
+  min-height: 65px;
+}
+.week-browser,
+.week-browser > div,
+.week-progress {
+  gap: 13px;
+}
+.week-browser > div {
+  display: flex;
+  align-items: baseline;
+}
+.week-browser b {
+  font-weight: 680;
+  color: var(--brand);
+  font-size: 19px;
+}
+.week-browser button:not(.link) {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  color: var(--brand);
+}
+.week-browser button:hover:not(.link) {
+  background: var(--soft);
+}
+.segments {
+  display: flex;
+  gap: 3px;
+  width: 100px;
+}
+.segments i {
+  height: 7px;
+  flex: 1;
+  background: var(--dim);
+  border-radius: 3px;
+}
+.segments .filled {
+  background: var(--tone);
+}
+.week-progress strong {
+  font-size: 16px;
+  color: var(--brand);
+  padding-left: 4px;
+}
+.teacher-columns {
+  grid-template-columns: minmax(275px, 1fr) minmax(0, 2.32fr);
+}
+.inbox-filter {
+  margin: 16px 0;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+}
+.inbox-filter button {
+  font-size: 14px;
+  color: var(--sub);
+  padding: 7px 4px 10px;
+}
+.inbox-filter button[aria-pressed='true'] {
+  box-shadow: 0 2px 0 var(--tone);
+  font-weight: 650;
+  color: var(--brand);
+}
+.student {
+  width: 100%;
+  gap: 12px;
+  padding: 16px 12px;
+  text-align: left;
+  border-radius: 8px;
+}
+.student:hover {
+  background: var(--dim);
+}
+.student[aria-pressed='true'] {
+  background: var(--soft);
+  box-shadow: inset 3px 0 var(--tone);
+}
+.student .fill strong {
+  font-size: 16px;
+  font-weight: 670;
+}
+.review-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--sub);
+}
+.review-status:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sub);
+  opacity: 0.5;
+}
+.review-status[data-status='待批阅'] {
+  color: var(--gold);
+}
+.review-status[data-status='待批阅']:before {
+  opacity: 1;
+  background: var(--project-ochre);
+}
+.review-status[data-status='已批阅'] {
+  color: var(--brand);
+}
+.review-status[data-status='已批阅']:before {
+  opacity: 1;
+  background: var(--tone);
+}
+.read-report {
+  padding-left: var(--space);
+  border-left: 1px solid var(--edge);
+  min-height: 352px;
+  overflow-wrap: anywhere;
+  scroll-margin: 12px;
+}
+.byline {
+  padding: 0 0 19px;
+  border-bottom: 1px solid var(--rule);
+}
+.byline .avatar {
+  width: 46px;
+  height: 46px;
+}
+.review-meta {
+  gap: 8px;
+  font-size: 13px;
+  color: var(--sub);
+  margin: 14px 0 21px;
+  flex-wrap: wrap;
+}
+.review-meta .review-status {
+  margin-left: auto;
+}
+.read-report article {
+  margin: 18px 0;
+}
+.read-report article small {
+  font-size: 13px;
+  color: var(--brand);
+  font-weight: 600;
+}
+.read-report article small span.flex {
+  gap: 4px;
+  margin-left: auto;
+}
+.read-report article > h3,
+.read-report .overview > h3 {
+  font-size: 23px;
+  line-height: 1.45;
+  margin-top: 8px;
+  font-weight: 700;
+  display: block;
+}
+.read-report .prose {
+  line-height: 1.85;
+  color: var(--text);
+  font-size: 16px;
+  overflow: auto;
+}
+.read-report .prose > :last-child {
+  margin-bottom: 0;
+}
+.read-report .prose h1 {
+  font-size: 22px;
+}
+.read-report .confidential {
+  padding: 18px 22px;
+  border-left: 3px solid var(--rule);
+  background: var(--soft);
+}
+.read-report .confidential > h3,
+.next-plan h3,
+.review-form h3 {
+  font-size: 18px;
+  font-weight: 650;
+}
+.next-plan {
+  margin: 18px 0;
+}
+.review-form {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  margin-top: 22px;
+}
+.review-form h3 {
+  color: var(--brand);
+}
+.review-form textarea {
+  display: block;
+  margin: 14px 0;
+  width: 100%;
+  resize: vertical;
+}
+.review-form p,
+.teacher-note p {
+  white-space: pre-wrap;
+  margin: 12px 0;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.teacher-note {
+  margin-bottom: 16px;
+}
+.teacher-note p {
+  margin-bottom: 0;
+}
+.teacher-note strong {
+  color: var(--brand);
+}
+.teacher-note small {
+  margin-top: 4px;
+}
+.history-line {
+  display: grid;
+  text-align: left;
+  width: 100%;
+  padding: 16px 36px 16px 0;
+  border-bottom: 1px solid var(--edge);
+  position: relative;
+  justify-content: start;
+}
+.history-line strong {
+  font-size: 18px;
+}
+.history-line span {
+  color: var(--sub);
+  font-size: 14px;
+}
+.history-line svg {
+  position: absolute;
+  right: 12px;
+  top: 42%;
+}
+.next-review {
+  color: var(--brand);
+  margin-top: 20px;
+  padding: 10px 0;
+}
+.waiting {
+  display: grid;
+  justify-items: center;
+  gap: 15px;
+  padding: 55px 10px;
+  color: var(--sub);
+  text-align: center;
+}
+.waiting h3 {
+  font-size: 18px;
+  color: var(--ink);
+}

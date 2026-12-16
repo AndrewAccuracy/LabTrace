@@ -1,0 +1,231 @@
+/* 导航、页头、欢迎区与通用按钮。通过 styles/index.css 按顺序加载。 */
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: var(--side);
+  border-right: 1px solid var(--edge);
+  width: var(--rail);
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+  padding: 0 15px;
+  overflow: auto;
+}
+.logo {
+  height: 78px;
+  flex-shrink: 0;
+  font-size: 23px;
+  font-weight: 730;
+  letter-spacing: -0.85px;
+  justify-content: start;
+  padding-left: 11px;
+}
+.navscroll {
+  flex: 1;
+  overflow-y: auto;
+}
+nav {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 25px;
+  grid-template-columns: minmax(0, 1fr);
+}
+nav > button {
+  justify-content: flex-start;
+  gap: 13px;
+  color: var(--text);
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 480;
+}
+nav > button:hover,
+.bare:hover,
+.row:hover,
+.outline:hover,
+.switch button:hover,
+.week > button:hover {
+  background: var(--dim);
+}
+nav > button.active {
+  background: var(--soft);
+  color: var(--brand);
+  font-weight: 600;
+}
+nav i {
+  margin: 0 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+h4 {
+  color: var(--sub);
+  font-weight: 500;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  margin: 0 0 5px;
+}
+aside > nav {
+  margin-bottom: 10px;
+}
+.account {
+  border-top: 1px solid var(--edge);
+  padding: 19px 10px;
+  text-align: left;
+}
+/* Keep the project links in view above the role shortcuts on shorter screens. */
+@media (max-height: 943px) and (min-width: 1011px) {
+  aside nav {
+    margin-block: 6px 12px;
+    gap: 2px;
+  }
+  aside nav > button {
+    padding-block: clamp(5px, calc(2vh - 10px), 9px);
+  }
+  aside .logo {
+    height: 66px;
+  }
+  aside .account {
+    padding-block: 12px;
+  }
+}
+.account small {
+  font-size: 12px;
+}
+main {
+  margin-left: var(--rail);
+}
+.menu aside {
+  display: none;
+}
+.menu main {
+  margin: 0;
+}
+header {
+  background: var(--card);
+  padding: 0 3.1%;
+  height: 66px;
+  border-bottom: 1px solid var(--edge);
+  gap: 14px;
+}
+header .avatar {
+  width: 32px;
+  height: 32px;
+}
+.bare,
+.switch button {
+  width: 30px;
+  height: 30px;
+  color: var(--text);
+  border-radius: 6px;
+}
+.divider {
+  width: 1px;
+  height: 18px;
+  background: var(--edge);
+}
+.search {
+  color: var(--sub);
+  font-size: 13px;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  height: 34px;
+  padding: 0 9px;
+  min-width: 190px;
+}
+kbd {
+  margin-left: auto;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  font: 11px system-ui;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.wrap {
+  padding: 26px 3.1%;
+  max-width: 1360px;
+  margin: auto;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3%;
+  min-height: 150px;
+  border-radius: 17px;
+  background: linear-gradient(165deg, var(--sky) 18%, var(--horizon) 85%);
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: inset 0 0 0 1px rgb(var(--shadow) / 8%);
+  color: var(--ink);
+}
+.hero:after,
+.mountains {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.hero:after {
+  content: '';
+  background:
+    linear-gradient(
+      92deg,
+      var(--sky) 1%,
+      color-mix(in srgb, var(--sky) 92%, transparent) 23%,
+      transparent 58%
+    ),
+    linear-gradient(0deg, color-mix(in srgb, var(--mist) 40%, transparent), transparent 15%);
+}
+.greeting h1 {
+  font-size: 30px;
+  letter-spacing: -0.7px;
+  margin-bottom: 9px;
+}
+.greeting .flex {
+  color: var(--text);
+  font-size: 14px;
+  white-space: pre;
+  gap: 9px;
+}
+.primary,
+.outline,
+.newproject,
+.tiny {
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 520;
+}
+.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow:
+    0 2px 4px rgb(var(--shadow) / 15%),
+    inset 0 1px 0 color-mix(in srgb, var(--paper) 20%, transparent);
+}
+.primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  color: var(--on-primary);
+}
+.write {
+  padding: 11px 21px;
+  box-shadow: 0 4px 14px rgb(var(--shadow) / 22%);
+  font-size: 15px;
+}
+.outline,
+.tiny,
+.newproject {
+  border: 1px solid var(--edge);
+  color: var(--text);
+  background: var(--card);
+}

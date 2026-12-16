@@ -1,0 +1,148 @@
+/* 工具栏、Markdown 正文、表单和弹窗。通过 styles/index.css 按顺序加载。 */
+.pagetitle {
+  margin: 8px 0 22px;
+}
+footer {
+  font-size: 12px;
+  text-align: center;
+  margin: 26px 0 0;
+}
+.empty {
+  color: var(--sub);
+  padding: 25px 0;
+}
+.toolbar {
+  margin: 18px 0;
+}
+.tabs {
+  background: var(--dim);
+  padding: 4px;
+  gap: 2px;
+  width: fit-content;
+  border-radius: 10px;
+}
+.tabs button,
+.option {
+  padding: 6px 11px;
+  font-size: 13px;
+  border-radius: 7px;
+  color: var(--text);
+}
+.tabs .picked,
+.option.picked {
+  box-shadow: 0 1px 5px rgb(var(--shadow) / 10%);
+  color: var(--brand);
+  background: var(--card);
+}
+summary {
+  cursor: pointer;
+  padding: 14px 0;
+}
+details,
+.readme {
+  margin-top: 14px;
+  border-top: 1px solid var(--edge);
+}
+.readme {
+  padding-top: 16px;
+}
+.prose {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.prose h2,
+.prose h3,
+.prose p {
+  display: block;
+  margin: 10px 0;
+}
+.prose pre {
+  white-space: pre-wrap;
+  background: var(--dim);
+  padding: 12px;
+  border-radius: 10px;
+}
+.prose a {
+  color: var(--brand);
+}
+dialog {
+  border: none;
+  background: var(--card);
+  color: var(--ink);
+  padding: 0;
+  border-radius: 17px;
+  width: min(620px, 94vw);
+  max-height: 88dvh;
+}
+dialog::backdrop,
+.shade {
+  background: rgb(var(--shadow) / 38%);
+  backdrop-filter: blur(4px);
+}
+.sheet,
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.sheet {
+  padding: 26px;
+}
+.sheet h2 {
+  overflow-wrap: anywhere;
+}
+.sheet p {
+  color: var(--text);
+}
+input:not([type='checkbox']),
+select,
+textarea,
+.option {
+  border: 1px solid var(--edge);
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  min-width: 0;
+  max-width: 100%;
+}
+input:not(.date, [type='checkbox']),
+textarea {
+  width: 100%;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 6px 8px;
+  overflow-wrap: anywhere;
+}
+.gold,
+.gold:hover:not(:disabled) {
+  color: var(--gold);
+}
+.gold svg,
+svg.gold {
+  fill: var(--gold-fill);
+}
+.warn {
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+  padding: 8px;
+}
+.toast {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+  border-radius: 10px;
+  padding: 10px 20px;
+  box-shadow: 0 4px 15px rgb(var(--shadow) / 12%);
+  white-space: nowrap;
+}

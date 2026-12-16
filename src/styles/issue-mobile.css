@@ -1,0 +1,151 @@
+/* 期刊模式的窄屏布局。通过 styles/index.css 按顺序加载。 */
+@media (max-width: 795px) {
+  .journal .dashboard,
+  .digest {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .issue {
+    gap: 16px;
+  }
+  .journal .issue h1 {
+    font-size: 42px;
+  }
+  .index-box {
+    width: 313px;
+    min-height: 0;
+  }
+  .month {
+    padding: 10px;
+  }
+  .big-date strong {
+    font-size: 60px;
+  }
+  .issue-actions {
+    gap: 12px;
+  }
+  .week-links {
+    gap: 1px;
+  }
+  .counts {
+    gap: 12px;
+  }
+}
+@media (max-width: 620px) {
+  .issue {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 0 16px;
+  }
+  .journal .issue h1 {
+    font-size: 39px;
+    margin: 9px 0 15px;
+  }
+  .issue .issue-actions {
+    gap: 18px;
+  }
+  .issue .primary {
+    padding: 8px 16px;
+  }
+  .index-box {
+    display: none;
+  }
+  .issue-mobile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--brand);
+    border: 1px solid var(--edge);
+    background: var(--soft);
+    border-radius: 11px;
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+  .issue-mobile strong {
+    margin-left: auto;
+  }
+  .issue-mobile:after {
+    content: '⌄';
+  }
+  .issue-mobile input {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  .issue-mobile input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  .issue-mobile:focus-within {
+    outline: 2px solid var(--focus);
+  }
+  .journal .wrap {
+    padding: 14px 16px;
+  }
+  .journal .search {
+    min-width: 0;
+    border: 0;
+    padding: 4px;
+  }
+  .journal .pagetitle {
+    margin: 12px 0 22px;
+  }
+  .journal .pagetitle h1 {
+    font-size: 29px;
+  }
+  .journal .pagetitle .primary,
+  .journal .pagetitle .outline {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+  .journal .card h2 {
+    font-size: 18px;
+  }
+  .issue-stats {
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+  .counts {
+    gap: 16px;
+  }
+  .counts b {
+    font-size: 18px;
+  }
+  .issue-range {
+    display: none;
+  }
+  .week-links {
+    margin-left: auto;
+  }
+  .week-links span {
+    font-size: 12px;
+  }
+  .lead {
+    padding: 18px;
+  }
+  .note strong,
+  .note:first-of-type strong {
+    font-size: 19px;
+  }
+  .note > span {
+    font-size: 16px;
+  }
+  .journal .sheet {
+    padding: 16px;
+  }
+  .weeklyIssue .weekly {
+    padding: 16px;
+  }
+  .journal .card .fill strong {
+    font-size: 14px;
+  }
+}

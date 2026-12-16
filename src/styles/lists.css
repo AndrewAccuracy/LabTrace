@@ -1,0 +1,260 @@
+/* 工作台分栏、记录列表、周选择和日历。通过 styles/index.css 按顺序加载。 */
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.86fr) minmax(300px, 1fr);
+  gap: 22px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+.card {
+  border: 1px solid var(--edge);
+  background: var(--card);
+  box-shadow: 0 2px 4px rgb(var(--shadow) / 3%);
+  border-radius: 16px;
+  padding: 22px 24px;
+  min-width: 0;
+}
+.card > .between:first-child {
+  min-height: 30px;
+  margin-bottom: 10px;
+}
+.switch {
+  gap: 6px;
+  font-weight: 500;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.switch .tiny {
+  font-size: 12px;
+  width: auto;
+  padding: 0 11px;
+  height: 28px;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin: 16px 0 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--edge);
+}
+.week > button {
+  flex-direction: column;
+  border-radius: 11px;
+  gap: 1px;
+  padding: 9px 0 8px;
+  min-width: 0;
+}
+.week > button span {
+  font-size: 13px;
+  color: var(--sub);
+}
+.week > button b {
+  font-size: 19px;
+  font-weight: 560;
+  margin-bottom: 3px;
+}
+.week i {
+  width: 5px;
+  height: 5px;
+  border-radius: 100%;
+}
+.week i.marked {
+  background: var(--brand);
+}
+.week > button.today:not(.current) {
+  color: var(--brand);
+  background: var(--soft);
+}
+.week > button.current,
+.week > button.current:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 4px 10px rgb(var(--shadow) / 14%);
+}
+.week > button.current span {
+  color: var(--on-primary);
+}
+.current i.marked {
+  background: var(--on-primary);
+}
+.daylabel {
+  margin: 18px 0 4px;
+}
+em {
+  border-radius: 6px;
+  padding: 0 7px;
+  background: var(--dim);
+  color: var(--sub);
+  font: 500 12px/19px system-ui;
+}
+.row {
+  width: 100%;
+  text-align: left;
+  padding: 15px 0;
+  gap: 13px;
+}
+.row:hover {
+  box-shadow:
+    -8px 0 var(--dim),
+    8px 0 var(--dim);
+  border-radius: 6px;
+}
+.row + .row {
+  border-top: 1px solid var(--edge);
+}
+.fill > strong {
+  font-size: 14.5px;
+  margin-bottom: 3px;
+}
+.fill > small,
+.row > small,
+.avatars small {
+  font-size: 12.5px;
+}
+.dotsep {
+  margin: 0 4px;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--accent) 11%, var(--card));
+  color: var(--accent);
+  border-radius: 11px;
+  height: 40px;
+  width: 40px;
+  flex: none;
+}
+.tile .lucide[width='24'] {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.9;
+}
+.project {
+  padding: 14px 0;
+}
+.project > .lucide,
+.event b {
+  color: var(--sub);
+}
+.avatars {
+  gap: 0;
+  margin-top: 6px;
+}
+.avatars .avatar {
+  border: 1.6px solid var(--card);
+  width: 22px;
+  height: 22px;
+}
+.avatars .avatar + .avatar {
+  margin-left: -6px;
+}
+.avatars small {
+  margin-left: 7px;
+  font-size: 12px;
+}
+.newproject,
+.report-link,
+.empty {
+  width: 100%;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px;
+  gap: 6px;
+}
+.newproject {
+  margin-top: 5px;
+  border-style: dashed;
+  color: var(--sub);
+}
+.report-link {
+  background: var(--dim);
+  margin-top: 5px;
+  border-radius: 9px;
+  color: var(--brand);
+  font-weight: 500;
+}
+.report-link:hover,
+.newproject:hover {
+  background: var(--soft);
+}
+.report-link .lucide[width='24'],
+.newproject .lucide[width='24'] {
+  width: 16px;
+  height: 16px;
+}
+.event strong span {
+  font-weight: 400;
+  color: var(--sub);
+  margin: 0 4px;
+}
+.event strong {
+  font-size: 14px;
+}
+.event .avatar {
+  width: 36px;
+  height: 36px;
+}
+.event b {
+  padding-right: 5px;
+}
+.heat {
+  display: grid;
+  grid-template-columns: 18px repeat(18, minmax(0, 1fr));
+  gap: 4px;
+  margin: 17px 0 19px;
+  color: var(--sub);
+  font-size: 11.5px;
+}
+.column,
+.scale {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.column > span,
+.scale > span:first-child {
+  height: 20px;
+  white-space: nowrap;
+}
+.scale {
+  justify-content: space-between;
+  line-height: 1;
+}
+.scale > span:first-child {
+  height: 12px;
+}
+.cell {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--dim);
+  border-radius: 3px;
+}
+.cell:not(:disabled):hover {
+  outline: 2px solid var(--brand);
+}
+.cell:disabled {
+  visibility: hidden;
+}
+.l1 {
+  background: var(--heat-1);
+}
+.l2 {
+  background: var(--heat-2);
+}
+.l3 {
+  background: var(--heat-3);
+}
+.l4 {
+  background: var(--heat-4);
+}
+.archcal {
+  max-width: 430px;
+  margin-top: 24px;
+}

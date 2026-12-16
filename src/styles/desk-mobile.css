@@ -1,0 +1,243 @@
+/* 工作区的平板和手机适配。通过 styles/index.css 按顺序加载。 */
+@media (max-width: 1140px) {
+  .desk {
+    --space: 22px;
+  }
+  .admin-columns {
+    grid-template-columns: minmax(0, 1fr) 285px;
+  }
+  .member-grid {
+    grid-template-columns: minmax(133px, 1.5fr) 1fr 1fr;
+  }
+  .desk .desk-search {
+    max-width: 165px;
+  }
+  .desk .member-grid select {
+    max-width: 105px;
+  }
+}
+@media (max-width: 760px) {
+  .desk-header {
+    min-height: 116px;
+    padding-bottom: 15px;
+  }
+  .desk-header h1 {
+    font-size: 35px;
+    margin: 7px 0 9px;
+  }
+  .desk-caption,
+  .desk-caption span + span {
+    font-size: 12px;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .desk-caption span + span {
+    padding-left: 9px;
+  }
+  .desk-caption b {
+    font-size: 15px;
+  }
+  .desk-bar {
+    margin-bottom: 20px;
+    min-height: 48px;
+  }
+  .edition,
+  .role-demo span {
+    display: none;
+  }
+  .admin-columns,
+  .teacher-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .section-nav {
+    gap: 19px;
+  }
+  .section-nav button {
+    gap: 5px;
+    font-size: 14px;
+    padding: 0;
+    min-height: 48px;
+  }
+  .desk h2 {
+    font-size: 19px;
+  }
+  .admin-side {
+    grid-template-columns: 1fr;
+  }
+  .meter-body svg {
+    width: 92px;
+  }
+  .roster-head {
+    gap: 12px;
+    margin-bottom: 13px;
+  }
+  .member-line {
+    min-height: 65px;
+    padding: 10px 0;
+  }
+  .member-line strong {
+    font-size: 14px;
+  }
+  .member-line small {
+    font-size: 12px;
+  }
+  .member-line .avatar {
+    width: 30px;
+    height: 30px;
+  }
+  .member-line .flex {
+    gap: 7px;
+  }
+  .desk .member-line select {
+    font-size: 13px;
+    padding: 5px 1px;
+    margin: 0;
+    max-width: 100%;
+  }
+  .member-grid {
+    grid-template-columns: minmax(0, 1fr) 76px 86px;
+    gap: 4px;
+  }
+  .teacher-week {
+    flex-wrap: wrap;
+    padding: 9px 0 12px;
+  }
+  .week-browser {
+    gap: 9px;
+  }
+  .week-browser > div {
+    gap: 10px;
+  }
+  .week-browser b {
+    font-size: 17px;
+  }
+  .week-progress {
+    gap: 10px;
+  }
+  .segments {
+    width: 80px;
+  }
+  .student-list {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+  .inbox-filter {
+    justify-content: start;
+    gap: 22px;
+    margin: 8px 0 12px;
+  }
+  .student {
+    width: auto;
+    min-width: 105px;
+    display: grid;
+    grid-template-columns: 26px auto;
+    gap: 2px 7px;
+    padding: 9px;
+  }
+  .student .avatar {
+    width: 26px;
+    height: 26px;
+    grid-row: span 2;
+  }
+  .student .fill > small {
+    display: none;
+  }
+  .student .fill strong {
+    font-size: 14px;
+    margin: 0;
+  }
+  .student .review-status {
+    font-size: 11px;
+  }
+  .student[aria-pressed='true'] {
+    box-shadow: inset 0 -2px var(--tone);
+  }
+  .read-report {
+    padding: 0;
+    border-left: none;
+  }
+  .byline {
+    padding-bottom: 12px;
+  }
+  .byline .avatar {
+    width: 37px;
+    height: 37px;
+  }
+  .read-report article > h3 {
+    font-size: 20px;
+  }
+  .read-report .confidential {
+    padding: 14px;
+  }
+  .usage-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px;
+  }
+  .usage-line {
+    grid-template-columns: 1fr auto auto;
+    gap: 9px;
+  }
+  .personal-usage {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 500px) {
+  .desk-art {
+    width: 32%;
+    align-self: flex-start;
+    margin-top: 14px;
+  }
+  .desk-header {
+    position: relative;
+    min-height: 130px;
+  }
+  .desk-header > div {
+    display: contents;
+  }
+  .desk-header .kicker {
+    position: absolute;
+    top: 8px;
+    font-size: 11px;
+  }
+  .desk-header h1 {
+    align-self: flex-start;
+    margin-top: 34px;
+    font-size: clamp(27px, 8.7vw, 38px);
+  }
+  .desk-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+  }
+  .desk-caption select {
+    padding: 4px 6px;
+    font-size: 13px;
+  }
+  .section-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .role-demo {
+    font-size: 12px;
+  }
+  .review-form .between {
+    gap: 10px;
+  }
+  .review-form .primary {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+  .ticket {
+    padding: 20px;
+  }
+  .ticket-tear {
+    margin: 20px -20px 14px;
+  }
+}

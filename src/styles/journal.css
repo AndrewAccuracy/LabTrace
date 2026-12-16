@@ -1,0 +1,278 @@
+/* 期刊主题、字体和组件覆盖规则。通过 styles/index.css 按顺序加载。 */
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('../fonts/source-serif-4-latin.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+.journal {
+  --serif:
+    'Source Serif 4', 'Times New Roman', 'Songti SC', STSong, 'Noto Serif SC', 'Noto Serif CJK SC',
+    'Source Han Serif SC', SimSun, serif;
+  --bg: var(--paper);
+  --side: var(--paper);
+  --card: var(--paper);
+  --ink: #32241a;
+  --text: #513b2b;
+  --sub: #745b47;
+  --edge: #dfc4a7;
+  --brand: #a44308;
+  --display: #cf5205;
+  --line: #e96c22;
+  --primary: #ac4308;
+  --primary-hover: #893505;
+  --on-primary: var(--paper);
+  --soft: #fae6ce;
+  --dim: #eee1cc;
+  --focus: #bb5e29;
+  --shadow: 71 43 19;
+  --heat-1: #ebcdab;
+  --heat-2: #d99d68;
+  --heat-3: #c76a31;
+  --heat-4: #943c0c;
+  --toast-bg: #402c1c;
+  font-family: var(--serif);
+  font-size: 15px;
+}
+.journal.dark {
+  --bg: #211a14;
+  --side: var(--bg);
+  --card: var(--bg);
+  --ink: var(--paper);
+  --text: #edd7bc;
+  --sub: #cbb195;
+  --edge: #694629;
+  --brand: #ffa862;
+  --display: #ff9b52;
+  --line: #f08838;
+  --primary: #f49b55;
+  --primary-hover: #ffb379;
+  --on-primary: #28190f;
+  --soft: #382518;
+  --dim: #3c2c1e;
+  --focus: #f09a54;
+  --shadow: 24 12 5;
+  --heat-1: #714729;
+  --heat-2: #9a5e30;
+  --heat-3: #df8843;
+  --heat-4: #ffc893;
+  --toast-ink: #332519;
+  --toast-bg: var(--paper);
+}
+.journal.weeklyIssue {
+  --ink: #23382c;
+  --text: #374d3c;
+  --sub: #50664e;
+  --brand: #27583f;
+  --display: #30734e;
+  --primary: #315e46;
+  --primary-hover: #20442f;
+  --soft: #dfe8d8;
+  --edge: #b9cbb5;
+  --dim: #e1e6d6;
+  --line: #658e6e;
+  --focus: #638464;
+  --heat-2: #99b090;
+  --heat-3: #658e6e;
+}
+.journal.weeklyIssue.dark {
+  --bg: #181e18;
+  --ink: var(--paper);
+  --text: #d9dfcf;
+  --sub: #b6c9ae;
+  --brand: #a9d5a9;
+  --display: #afcfa6;
+  --line: #80b28b;
+  --primary: #a9cba8;
+  --primary-hover: #c1dcba;
+  --on-primary: #172f20;
+  --edge: #455c42;
+  --soft: #27382a;
+  --dim: #303b2f;
+  --focus: #a3c491;
+}
+.journal .logo {
+  color: var(--display);
+  font-size: 30px;
+  letter-spacing: -1.8px;
+  font-weight: 760;
+}
+.journal .logo svg {
+  width: 29px;
+}
+.journal nav > button {
+  font-size: 15px;
+  font-weight: 550;
+  border-radius: 6px;
+}
+.journal nav > button.active {
+  color: var(--brand);
+  font-weight: 700;
+  box-shadow: inset 2px 0 var(--line);
+}
+.journal h4 {
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+.journal header {
+  color: var(--brand);
+}
+.journal .search {
+  min-width: 240px;
+  height: 36px;
+  border-radius: 24px;
+  padding: 0 14px;
+}
+.journal kbd {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+}
+.journal header .bare {
+  color: var(--brand);
+}
+.journal .primary,
+.journal .outline,
+.journal .tabs,
+.journal .tabs button,
+.journal .tiny {
+  border-radius: 22px;
+  box-shadow: none;
+}
+.journal .tabs {
+  background: var(--soft);
+}
+.journal .tabs .picked {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  box-shadow: none;
+}
+.journal .link,
+.journal .jump {
+  color: var(--brand);
+  font-weight: 600;
+}
+.journal .link:hover,
+.journal .jump:hover {
+  color: var(--ink);
+}
+.journal .primary {
+  font-weight: 650;
+  padding: 9px 19px;
+}
+.journal .card {
+  background: var(--card);
+  box-shadow: none;
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid var(--edge);
+  padding: 20px 0 0;
+}
+.journal .card h2 {
+  font-size: 21px;
+  color: var(--brand);
+  letter-spacing: 0.03em;
+  font-weight: 700;
+}
+.journal .pagetitle {
+  margin: 16px 0 28px;
+}
+.journal :is(.pagetitle, .issue-heading) h1 {
+  font-size: clamp(35px, 4vw, 56px);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+.journal :is(.pagetitle, .issue-heading) h1 span {
+  color: var(--display);
+}
+.journal .prose {
+  font-size: 17px;
+}
+.journal .fill > strong {
+  font-size: 16px;
+  font-weight: 650;
+}
+.journal .row small {
+  font-size: 13px;
+}
+.journal .report-link,
+.journal .newproject {
+  background: var(--soft);
+  border: none;
+}
+.journal .card .week > button.current {
+  box-shadow: none;
+}
+.journal .dashboard,
+.digest {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+}
+.journal .dashboard {
+  margin-top: 30px;
+}
+.journal .dashboard .card {
+  border-top: 1px solid var(--line);
+}
+.journal .dashboard .card h2 .lucide {
+  display: none;
+}
+.journal .dashboard .card .fill strong {
+  font-size: 15px;
+}
+.journal .heat {
+  max-width: 425px;
+}
+.journal .sheet {
+  padding: 28px;
+}
+.journal .sheet h2 {
+  font-size: 22px;
+  color: var(--brand);
+}
+.journal dialog {
+  border: 1px solid var(--edge);
+}
+.journal input:not([type='checkbox']),
+.journal select,
+.journal textarea {
+  background: var(--card);
+  font-size: 15px;
+}
+.journal textarea {
+  line-height: 1.85;
+}
+.journal .option.picked {
+  background: var(--soft);
+  border-color: var(--line);
+  box-shadow: none;
+}
+.journal .weektitle {
+  margin-top: 0;
+}
+.journal .daylabel h3 {
+  color: var(--brand);
+  font-size: 17px;
+}
+.weeklyIssue .stack > .card:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.weeklyIssue .daylabel {
+  margin: 0;
+  padding-top: 13px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--edge);
+}
+.weeklyIssue .weekly {
+  border-left: 3px solid var(--line);
+  padding: 24px;
+  background: var(--soft);
+}
+.weeklyIssue .weekly h3 {
+  font-size: 18px;
+}

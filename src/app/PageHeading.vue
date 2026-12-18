@@ -1,5 +1,7 @@
 <!-- 通用页面标题。根据页面和当前读者显示新建项目、写记录或导出入口。 -->
 <script setup lang="ts">
+import { self, online } from '../stores/session'
+
 import { FolderPlus, Plus, Download } from 'lucide-vue-next'
 import { useShell } from '../stores/shell'
 import { useEditor } from '../stores/editor'
@@ -9,6 +11,7 @@ import { downloadArchive } from '../features/archive/download'
 const { page, journal, title, project, viewer, date, member } = storeToRefs(useShell())
 const { show } = useShell()
 const { edit } = useEditor()
+const { db } = storeToRefs(useWorkspace())
 const { today } = useWorkspace()
 </script>
 <template>
@@ -22,14 +25,17 @@ const { today } = useWorkspace()
       <FolderPlus />新建项目
     </button>
     <button
-      v-else-if="page === '我的记录' || (project >= 0 && viewer === 'self')"
+      v-else-if="
+        page === '我的记录' ||
+        (project >= 0 && viewer === 'self' && (!online || db.projects[project].people.includes(self)))
+      "
       class="primary"
       @click="edit(undefined, project >= 0 ? today : date)"
     >
       <Plus />写记录
     </button>
     <button
-      v-if="page === '成长档案' && !member && viewer === 'self'"
+      v-if="page === '成长档案' && member === self && viewer === 'self'"
       class="outline"
       title="包括私密记录，请妥善保管"
       @click="downloadArchive"

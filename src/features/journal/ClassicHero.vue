@@ -1,5 +1,7 @@
 <!-- 经典版工作台顶部。展示日期、问候和今日记录入口。 -->
 <script setup lang="ts">
+import { self } from '../../stores/session'
+import { people } from '../../domain'
 import { CalendarDays, Plus } from 'lucide-vue-next'
 import { weekNo } from '../../domain'
 import { dateLabel } from '../../shared/ui'
@@ -17,7 +19,7 @@ const time = new Date().getHours(),
   <section class="hero">
     <Landscape />
     <div class="greeting">
-      <h1>{{ greeting }}，Andrew</h1>
+      <h1>{{ greeting }}，{{ people[self][0] }}</h1>
       <div class="flex">
         <CalendarDays :size="16" />{{ today.slice(0, 4) }}年{{ dateLabel(today) }} <span>·</span> 第
         {{ weekNo(today) }} 周

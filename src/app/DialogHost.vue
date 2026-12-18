@@ -1,5 +1,7 @@
 <!-- 全局弹窗容器。调用 useShell().show 打开内容，切换时重置滚动位置和输入焦点。 -->
 <script setup lang="ts">
+import { fault } from '../stores/session'
+
 import { ref, watch } from 'vue'
 import { X } from 'lucide-vue-next'
 import Settings from './Settings.vue'
@@ -34,10 +36,11 @@ watch(
 <template>
   <dialog ref="dialog" @cancel="close" @click.self="close" aria-labelledby="caption">
     <div class="sheet">
-      <div class="between">
+      <div class="between dialog-heading">
         <h2 id="caption">{{ modal }}</h2>
         <button class="bare" aria-label="关闭" @click="close"><X /></button>
       </div>
+      <p v-if="fault" role="alert">{{ fault }}</p>
       <Settings v-if="modal === '个人设置'" />
       <EditReadme v-else-if="modal === '编辑 README'" />
       <RecordSearch v-else-if="modal === '搜索' || modal === '当日记录'" />

@@ -7,8 +7,8 @@ export function visible(entries: Entry[], v: Viewer) {
     (e) => v === 'self' || e.access === 'lab' || (v === 'mentor' && e.access === 'mentor'),
   )
 }
-export function draft(entries: Entry[], s: string) {
-  return entries.filter((e) => e.author === 0 && start(e.day) === start(s))
+export function draft(entries: Entry[], s: string, self = 0) {
+  return entries.filter((e) => e.author === self && start(e.day) === start(s))
 }
 export function snapshot(entries: Entry[], s: string): Report {
   const shareable = visible(draft(entries, s), 'mentor')
@@ -65,5 +65,5 @@ export function publicReports(
 }
 export function timeline(db: State, v: Viewer) {
   const rows = publicReports(db, v === 'self' ? 'lab' : v).flatMap((r) => r.entries)
-  return v === 'self' ? [...db.entries, ...rows.filter((e) => e.author !== 0)] : rows
+  return v === 'self' ? [...db.entries, ...rows.filter((e) => e.author !== (db.self ?? 0))] : rows
 }

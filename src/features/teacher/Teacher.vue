@@ -1,5 +1,10 @@
 <!-- 教师工作台。按教师、周次和学生选择已发布内容，批阅后回到全部名单并保持当前学生。 -->
 <script setup lang="ts">
+import { self, online } from '../../stores/session'
+import { useShell } from '../../stores/shell'
+const shell = useShell()
+import { useAI } from '../../stores/ai'
+const ai = useAI()
 import { ref, computed, watch } from 'vue'
 import {
   ArrowLeft,
@@ -30,12 +35,14 @@ import ReviewForm from './ReviewForm.vue'
 
 const props = defineProps<{ db: State; today: string }>()
 const emit = defineEmits<{ admin: []; notify: [s: string] }>()
-const teachers = computed(() => props.db.admin.roles.flatMap((r, i) => (r === '老师' ? [i] : [])))
+const teachers = computed(() =>
+  props.db.admin.roles.flatMap((r, i) => (r === '老师' && (!online || i === self) ? [i] : [])),
+)
 const teacher = ref(teachers.value.includes(3) ? 3 : (teachers.value[0] ?? -1))
 const students = computed(() => supervised(props.db.admin, teacher.value))
 const reports = computed(() => mentorReports(props.db, teacher.value))
 const current = start(props.today)
-const monday = ref(reports.value[0]?.monday ?? current)
+const monday = ref(online ? current : (reports.value[0]?.monday ?? current))
 const short = (s: string) => s.slice(5).replace('-', '.')
 const filters = ['全部', '待批阅', '已批阅', '未提交']
 const filter = ref('全部')
@@ -88,7 +95,7 @@ function changeWeek(d: string, id = -1) {
 function finish(id: number, text: string) {
   filter.value = '全部'
   selected.value = id
-  emit('notify', text ? '反馈已保存到本地周报' : '已标记为已批阅')
+  emit('notify', online ? '批阅已回传给学生' : text ? '反馈已保存到本地周报' : '已标记为已批阅')
 }
 watch(teacher, () => changeWeek(reports.value[0]?.monday ?? current))
 </script>
@@ -102,7 +109,10 @@ watch(teacher, () => changeWeek(reports.value[0]?.monday ?? current))
       <span
         >指导 <b>{{ students.length }}</b> 名学生</span
       >
-    </DeskHeader>
+      <button class="link" @click="ai.open('overview', { teacher, date: monday })">
+        教师助手
+      </button></DeskHeader
+    >
     <div class="desk-bar teacher-week">
       <div class="week-browser">
         <button title="上一周" @click="changeWeek(add(monday, -7))"><ChevronLeft /></button>
@@ -126,7 +136,8 @@ watch(teacher, () => changeWeek(reports.value[0]?.monday ?? current))
       </div>
     </div>
     <div v-if="!students.length" class="empty">
-      当前没有绑定的学生 <button class="link" @click="emit('admin')">管理指导关系 <ArrowRight /></button>
+      当前没有绑定的学生
+      <button v-if="!online" class="link" @click="emit('admin')">管理指导关系 <ArrowRight /></button>
     </div>
     <div v-else class="teacher-columns">
       <section class="inbox">
@@ -167,7 +178,8 @@ watch(teacher, () => changeWeek(reports.value[0]?.monday ?? current))
                 <small>{{ people[student.id][1] }}</small>
               </div>
             </div>
-            <button class="link" @click="past = !past">
+            <button class="link" v-if="online" @click="shell.profile(student.id)">记录日历</button
+            ><button class="link" @click="past = !past">
               <template v-if="past"><ArrowLeft />返回周报</template
               ><template v-else><History />历周进展</template>
             </button>

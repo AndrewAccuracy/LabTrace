@@ -1,11 +1,14 @@
 <!-- 应用根组件。装配导航、个人页面、教师和管理员工作区，管理浏览器事件生命周期。 -->
 <script setup lang="ts">
+import { online } from './stores/session'
+
 import { onMounted, onUnmounted } from 'vue'
 import Sidebar from './app/Sidebar.vue'
 import TopBar from './app/TopBar.vue'
 import DialogHost from './app/DialogHost.vue'
 import PersonalPages from './app/PersonalPages.vue'
 import Teacher from './features/teacher/Teacher.vue'
+import Assistant from './features/ai/Assistant.vue'
 import Admin from './features/admin/Admin.vue'
 import { useWorkspace } from './stores/workspace'
 import { useShell } from './stores/shell'
@@ -28,7 +31,15 @@ onMounted(() => window.addEventListener('keydown', keyboard))
 onUnmounted(() => window.removeEventListener('keydown', keyboard))
 </script>
 <template>
-  <div class="app" :class="{ dark, menu, journal, weeklyIssue: weeklyIssue || page === '教师工作台' }">
+  <div
+    class="app"
+    :class="{
+      dark,
+      menu,
+      journal,
+      weeklyIssue: weeklyIssue || page === '教师工作台' || page === '科研助手' || page === '知识图谱',
+    }"
+  >
     <Sidebar />
     <main>
       <TopBar />
@@ -42,8 +53,10 @@ onUnmounted(() => window.removeEventListener('keydown', keyboard))
           @admin="go('实验室管理')"
           @notify="notify"
         />
-        <PersonalPages v-else />
-        <footer>LabTrace　·　本地原型，数据仅保存在当前浏览器</footer>
+        <Assistant v-else-if="page === '科研助手'" /><PersonalPages v-else />
+        <footer v-if="!online">
+          LabTrace　·　本地原型，档案保存在当前浏览器，模型调用按所选范围发送材料
+        </footer>
       </div>
     </main>
     <DialogHost />

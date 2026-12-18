@@ -8,7 +8,13 @@ import MarkdownIt from 'markdown-it'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const markdown = new MarkdownIt({ html: true })
-const readmes = ['README.md', 'scripts/README.md', 'tests/README.md', 'src/README.md']
+const readmes = [
+  'README.md',
+  'server/README.md',
+  'scripts/README.md',
+  'tests/README.md',
+  'src/README.md',
+]
 for (const item of readdirSync(resolve(root, 'src'), { recursive: true, withFileTypes: true })) {
   if (item.isDirectory()) readmes.push(relative(root, resolve(item.parentPath, item.name, 'README.md')))
 }

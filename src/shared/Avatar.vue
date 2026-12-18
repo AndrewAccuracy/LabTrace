@@ -1,15 +1,18 @@
 <!-- 成员头像。传入名册 id，颜色和形象由同一编号决定。 -->
 <script setup lang="ts">
+import { accounts } from '../stores/session'
+
 import { people } from '../domain'
 defineProps<{ id: number }>()
 const back = ['#b9ccb2', '#e6bba1', '#cbd0a5', '#dfca96', '#ecc69a', '#cdbba7']
 const shirt = ['#304c37', '#ae533b', '#65703e', '#845d33', '#a64b42', '#675040']
 </script>
 <template>
-  <svg
+  <img v-if="accounts[id]?.avatar" class="avatar" :src="accounts[id].avatar" :alt="people[id][0]" /><svg
+    v-else
     class="avatar"
     viewBox="0 0 48 48"
-    :style="{ background: back[id] }"
+    :style="{ background: back[id % 6] }"
     role="img"
     :aria-label="people[id][0]"
   >
@@ -21,7 +24,7 @@ const shirt = ['#304c37', '#ae533b', '#65703e', '#845d33', '#a64b42', '#675040']
       <circle v-if="id === 4" cx="30" cy="7" r="7" />
       <path d="M11 20Q8 7 22 6T37 21V27H11Z" />
     </g>
-    <path :fill="shirt[id]" d="M4 50Q6 36 20 35H28Q43 36 44 50" />
+    <path :fill="shirt[id % 6]" d="M4 50Q6 36 20 35H28Q43 36 44 50" />
     <g fill="#f3d2ab">
       <path d="M20 29H28V37Q24 43 20 37Z" />
       <circle cx="12" cy="23" r="3" />

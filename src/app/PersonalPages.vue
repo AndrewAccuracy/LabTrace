@@ -1,5 +1,6 @@
 <!-- 普通页面的布局与选择。保持首页双栏和项目、档案、周报各自的显示条件。 -->
 <script setup lang="ts">
+import Graph from '../features/archive/Graph.vue'
 import JournalHeader from '../features/journal/JournalHeader.vue'
 import ClassicHero from '../features/journal/ClassicHero.vue'
 import PageHeading from './PageHeading.vue'
@@ -46,7 +47,7 @@ const { edit } = useEditor()
         @back="go('项目空间')"
       />
 
-      <Members v-if="page === '实验室成员'" />
+      <Graph v-if="page === '知识图谱'" /><Members v-if="page === '实验室成员'" />
       <Profile v-if="page === '成长档案'" :key="member" />
     </div>
     <div class="stack">

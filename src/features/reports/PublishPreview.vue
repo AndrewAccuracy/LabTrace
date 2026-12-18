@@ -1,5 +1,7 @@
 <!-- 发布确认框。切换读者只影响预览，确认时根据每条记录的权限统一生成快照。 -->
 <script setup lang="ts">
+import { self } from '../../stores/session'
+
 import { Send } from 'lucide-vue-next'
 import { start } from '../../domain'
 import { views, access, md } from '../../shared/ui'
@@ -43,6 +45,6 @@ const { publish } = useWeek()
     </div>
   </template>
   <small v-if="!reportRows.length">此读者看不到本周内容。</small>
-  <small v-if="db.admin.mentors[0] < 0">当前未分配导师，仅导师可见的记录不会分发。</small>
+  <small v-if="db.admin.mentors[self] < 0">当前未分配导师，仅导师可见的记录不会分发。</small>
   <button class="primary" @click="publish"><Send />确认发布周报</button>
 </template>

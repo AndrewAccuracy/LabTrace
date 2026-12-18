@@ -1,6 +1,6 @@
 {
   "name": "labtrace",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -9,8 +9,10 @@
     "build": "vue-tsc --noEmit && vite build",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "preview": "vite preview",
-    "test:ui": "npm run build && node tests/browser.mjs",
-    "guide": "node scripts/guide.mjs"
+    "test:ui": "npm run build && node tests/browser.mjs && node --experimental-strip-types tests/ai-browser.mjs && node --experimental-strip-types tests/platform.mjs",
+    "guide": "node scripts/guide.mjs",
+    "ai": "node --env-file-if-exists=.env.ai --experimental-strip-types server/start.mjs",
+    "start": "node --env-file-if-exists=.env.ai --experimental-strip-types server/serve.mjs"
   },
   "overrides": {
     "@babel/parser": "7.29.7",

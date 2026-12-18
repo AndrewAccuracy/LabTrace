@@ -1,5 +1,9 @@
 <!-- 周总结与计划。按当前周一保存两段草稿，在发布前提醒检查可见范围。 -->
 <script setup lang="ts">
+import { online, api } from '../../stores/session'
+
+import { useAI } from '../../stores/ai'
+const ai = useAI()
 import { Eye } from 'lucide-vue-next'
 import { start } from '../../domain'
 import { useWorkspace } from '../../stores/workspace'
@@ -11,11 +15,25 @@ const { db } = storeToRefs(useWorkspace())
 const { date } = storeToRefs(useShell())
 const { shared } = storeToRefs(useWeek())
 const { review } = useWeek()
+const workspace = useWorkspace()
+function persist() {
+  if (!online) return
+  const week = start(date.value)
+  void api('draft', {
+    week,
+    summary: db.value.summaries[week] || '',
+    plan: db.value.plans[week] || '',
+  }).catch((e) => (workspace.warning = e.message))
+}
 </script>
 <template>
   <div class="weekly">
-    <h3>本周总结</h3>
+    <div class="between">
+      <h3>本周总结</h3>
+      <button class="link" @click="ai.open('week', { date })">AI 整理周报</button>
+    </div>
     <textarea
+      @change="persist"
       v-model="db.summaries[start(date)]"
       aria-label="本周总结"
       rows="3"
@@ -23,6 +41,7 @@ const { review } = useWeek()
     />
     <h3>下周计划</h3>
     <textarea
+      @change="persist"
       v-model="db.plans[start(date)]"
       aria-label="下周计划"
       rows="3"

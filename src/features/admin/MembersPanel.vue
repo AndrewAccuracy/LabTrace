@@ -1,10 +1,12 @@
 <!-- 名册与邀请。通过 changeRole 维护指导关系，邀请码只在本地演示。 -->
 <script setup lang="ts">
+import { identifier } from '../../stores/session'
+
 import { ref, computed } from 'vue'
 import { Plus, Search, ArrowUpRight, Ticket, Check, Copy } from 'lucide-vue-next'
 import { people, iso, add, changeRole, type State } from '../../domain'
 import Avatar from '../../shared/Avatar.vue'
-import { total, units, used, cost } from './usage'
+import { units, useMeter } from './usage'
 
 const settings = defineModel<State['admin']>({ required: true })
 const emit = defineEmits<{ usage: [] }>()
@@ -32,7 +34,7 @@ const members = computed(() =>
 const active = computed(() => settings.value.invites.filter((i) => !i.disabled && i.expires > today))
 function invite() {
   settings.value.invites.unshift({
-    code: 'DEMO-' + crypto.randomUUID().slice(0, 8).toUpperCase(),
+    code: 'DEMO-' + identifier().slice(0, 8).toUpperCase(),
     role: inviteRole.value,
     expires: add(today, 7),
     disabled: false,
@@ -47,7 +49,8 @@ async function copy(code: string) {
     copied.value = 'failed'
   }
 }
-const percent = computed(() => (100 * used) / settings.value.ai.lab)
+const { meter, used } = useMeter(settings)
+const percent = computed(() => (100 * used.value) / meter.value.limits.lab)
 </script>
 <template>
   <div class="admin-columns">
@@ -193,8 +196,8 @@ const percent = computed(() => (100 * used) / settings.value.ai.lab)
           </svg>
           <div>
             <strong>{{ units(used) }}</strong
-            ><small>共 {{ units(settings.ai.lab) }} Token</small>
-            <small>预估费用　¥ {{ cost(total[0], total[1], settings.ai) }}</small>
+            ><small>共 {{ units(meter.limits.lab) }} Token</small>
+            <small>预估费用　¥ {{ meter.price() }}</small>
           </div>
         </div>
       </section>

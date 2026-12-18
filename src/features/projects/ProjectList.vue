@@ -1,5 +1,7 @@
 <!-- 项目列表。首页展示三个项目，项目空间显示全部，点击名称进入对应时间线。 -->
 <script setup lang="ts">
+import { self } from '../../stores/session'
+
 import { FolderKanban, ChevronRight, Plus } from 'lucide-vue-next'
 import { icon, color } from '../../shared/ui'
 import Avatar from '../../shared/Avatar.vue'
@@ -25,7 +27,7 @@ const { show, go, toProject } = useShell()
     >
       <span class="tile" :style="{ '--accent': color(i) }"><component :is="icon(i)" /></span>
       <span class="fill"
-        ><strong>{{ p.name }}</strong
+        ><strong>{{ p.pending?.includes(self) ? '待接受邀请 · ' : '' }}{{ p.name }}</strong
         ><span class="avatars"
           ><Avatar v-for="n in p.people.slice(0, 4)" :key="n" :id="n" /><small
             >{{ p.people.length }} 人</small

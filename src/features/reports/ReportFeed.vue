@@ -1,5 +1,7 @@
 <!-- 实验室公开动态。首页只列最近四份，周报广场列出所有可见发布。 -->
 <script setup lang="ts">
+import { useAI } from '../../stores/ai'
+const ai = useAI()
 import { Activity, ChevronRight } from 'lucide-vue-next'
 import { iso, weekNo, people } from '../../domain'
 import Avatar from '../../shared/Avatar.vue'
@@ -19,6 +21,7 @@ const { readReport } = useReading()
     <div class="between">
       <h2><Activity class="brand" />{{ home ? '实验室动态' : '已发布的公开记录' }}</h2>
       <button class="link" v-if="home" @click="go('周报广场')">查看全部 <ChevronRight /></button>
+      <button v-else class="link" @click="ai.open('library')">实验室知识库 <ChevronRight /></button>
     </div>
     <button
       v-for="r in feed.slice(0, home ? 4 : undefined)"
@@ -29,7 +32,8 @@ const { readReport } = useReading()
       <template v-for="e in r.entries.slice(0, 1)">
         <Avatar :id="e.author" /><span class="fill"
           ><strong
-            >{{ people[e.author][0] }} <span>{{ e.star ? '标记了里程碑' : '发布了周报' }}</span> <b>·</b> {{ db.projects[e.projects[0]]?.name || '个人记录' }}</strong
+            >{{ people[e.author][0] }} <span>{{ e.star ? '标记了里程碑' : '发布了周报' }}</span>
+            <b>·</b> {{ db.projects[e.projects[0]]?.name || '个人记录' }}</strong
           ><small>{{ e.title }}</small></span
         >
         <small>{{

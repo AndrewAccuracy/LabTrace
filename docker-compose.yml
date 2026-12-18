@@ -1,7 +1,13 @@
 services:
   labtrace:
     build: .
-    image: labtrace:v0.1
+    image: labtrace:v0.2
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:8082:8082"
+    volumes:
+      - labtrace-data:/data
     restart: unless-stopped
+volumes:
+  labtrace-data:

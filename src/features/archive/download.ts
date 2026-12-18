@@ -1,11 +1,13 @@
 /* 个人 Markdown 导出。只在本人档案调用 downloadArchive，文件包含私密记录。 */
+import { self } from '../../stores/session'
+import { people } from '../../domain'
 import { access } from '../../shared/ui'
 import { useWorkspace } from '../../stores/workspace'
 
 export function downloadArchive() {
   const { today, db, own } = useWorkspace()
   const data = [
-    '# Andrew · LabTrace',
+    '# ' + people[self][0] + ' · LabTrace',
     db.readme,
     ...own.map((e) =>
       [
@@ -21,7 +23,7 @@ export function downloadArchive() {
   }
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([data.join('\n\n')], { type: 'text/markdown' }))
-  a.download = 'LabTrace-Andrew-' + today + '.md'
+  a.download = 'LabTrace-' + people[self][0] + '-' + today + '.md'
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }

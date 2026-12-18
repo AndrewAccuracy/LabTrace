@@ -24,7 +24,13 @@ export type Report = {
   plan?: string
   limits?: Record<string, Access>
 }
-export type Project = { name: string; people: number[]; description: string }
+export type Project = {
+  owner?: number
+  pending?: number[]
+  name: string
+  people: number[]
+  description: string
+}
 export type Review = { teacher: number; text: string; at: string }
 export const adminDefaults = () => ({
   mentors: [3, 3, 3, -1, 3, -1],
@@ -33,6 +39,7 @@ export const adminDefaults = () => ({
   ai: { enabled: false, model: 'lab-demo', lab: 1000000, individual: 200000, priceIn: 8, priceOut: 24 },
 })
 export type State = {
+  self?: number
   admin: ReturnType<typeof adminDefaults>
   reviews: Record<string, Review>
   reviewDrafts: Record<string, string>

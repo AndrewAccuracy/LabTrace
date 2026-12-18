@@ -1,5 +1,7 @@
 <!-- 项目时间线。接收已按读者过滤的 entries，按项目、成员、日期和标签筛选。 -->
 <script setup lang="ts">
+import { online } from '../../stores/session'
+import Participation from './Participation.vue'
 import { computed, ref, watch } from 'vue'
 import { ChevronRight, Star, UsersRound, GitBranch } from 'lucide-vue-next'
 import { people, type Entry, type Project, type Viewer } from '../../domain'
@@ -44,7 +46,7 @@ watch(viewer, reset)
   <section class="card">
     <div class="between wrapline">
       <button class="link" @click="emit('back')">全部项目 <ChevronRight /></button>
-      <div class="tabs">
+      <div v-if="!online" class="tabs">
         <button v-for="(v, k) in views" :class="{ picked: viewer === k }" @click="viewer = k">
           {{ v }}
         </button>
@@ -57,6 +59,7 @@ watch(viewer, reset)
         <p>{{ project.description }}</p>
       </div>
     </div>
+    <Participation v-if="online" :id="id" />
     <div class="members flex wrapline">
       <button :class="{ picked: user === -1 }" @click="user = -1"><UsersRound />全部成员</button>
       <button

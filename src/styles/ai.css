@@ -1,0 +1,177 @@
+/* 科研助手。沿用周刊的松绿色、书页底色与分隔线。 */
+.ai-columns {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: var(--space);
+  align-items: start;
+}
+.ai-columns.library {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 860px;
+  margin: auto;
+}
+.ai-tasks {
+  display: grid;
+  gap: 4px;
+}
+.ai-tasks button {
+  border-radius: 8px;
+  justify-content: start;
+  padding: 13px 14px;
+  gap: 16px;
+  font-size: 15px;
+}
+.ai-tasks button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+.ai-tasks small {
+  font-variant-numeric: tabular-nums;
+}
+.ai-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ai-body p {
+  margin: 10px 0 18px;
+  color: var(--text);
+}
+.ai-body small {
+  color: var(--sub);
+}
+.ai-body > small + small {
+  margin-top: 6px;
+}
+.admin .ai-fields span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ai-body textarea {
+  margin: 8px 0;
+  width: 100%;
+  background: var(--card);
+}
+.ai-fields,
+.ai-refs {
+  display: flex;
+  gap: 10px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ai-fields select,
+.ai-fields label {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.ai-fields:not(:empty) {
+  margin: 10px 0;
+}
+.ai-body .ai-example {
+  display: block;
+  text-align: left;
+  margin-bottom: 20px;
+}
+.ai-evidence {
+  border-bottom: 1px solid var(--edge);
+  margin: 16px 0;
+}
+.ai-evidence summary {
+  font-weight: 600;
+  color: var(--brand);
+}
+.ai-source {
+  border-top: 1px dashed var(--edge);
+  padding: 6px 0 12px;
+}
+.ai-body .ai-run {
+  justify-content: space-between;
+  margin: 20px 0 10px;
+}
+.ai-body .ai-hint,
+.ai-result {
+  display: block;
+  background: var(--soft);
+  padding: 16px 20px;
+  margin: 16px 0;
+  border-radius: 10px;
+}
+.ai-result {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  padding: 22px;
+}
+.ai-refs {
+  margin: 10px 0;
+  gap: 6px 15px;
+}
+.ai-refs button,
+.ai-source button {
+  text-align: left;
+}
+.ai-result .outline {
+  margin-top: 14px;
+}
+.ai-text {
+  white-space: pre-wrap;
+  line-height: 1.85;
+  margin: 12px 0;
+}
+.ai-result .ai-text {
+  font-size: 15px;
+}
+.assistant [role='alert'],
+.admin [role='alert'] {
+  font-weight: 600;
+  color: var(--ink);
+  border-left: 3px solid var(--brand);
+  padding-left: 12px;
+}
+.admin .ai-settings > div {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.admin .ai-settings input {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 760px) {
+  .admin .ai-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ai-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .ai-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .ai-tasks button {
+    font-size: 13px;
+    padding: 8px 9px;
+  }
+  .ai-tasks small,
+  .assistant .section-nav svg {
+    display: none;
+  }
+  .assistant .section-nav {
+    gap: 14px;
+  }
+  .ai-body .between {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .ai-run select {
+    flex: 1;
+  }
+  .ai-result {
+    padding: 14px;
+  }
+  .teacher .desk-caption {
+    flex-wrap: wrap;
+  }
+}

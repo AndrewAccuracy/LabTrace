@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import { defineStore, storeToRefs } from 'pinia'
 import { replaceEntry, type Entry } from '../domain'
+import { online, self, identifier } from './session'
 import { repository, type Drafts } from '../storage/local'
 import { useWorkspace } from './workspace'
 import { useShell } from './shell'
@@ -12,7 +13,9 @@ export const useEditor = defineStore('editor', () => {
   const pending = ref<Drafts>({})
   let draftsReadable = true
   try {
-    pending.value = repository.loadDrafts()
+    pending.value = online
+      ? JSON.parse(sessionStorage.getItem('drafts-' + self) || '{}')
+      : repository.loadDrafts()
   } catch {
     draftsReadable = false
     notify('无法读取本地草稿')
@@ -27,7 +30,8 @@ export const useEditor = defineStore('editor', () => {
     // 读取失败时保留原存储中的内容，避免空草稿集合覆盖旧草稿。
     if (!draftsReadable) return notify('草稿只在本页暂存，请先复制正文')
     try {
-      repository.saveDrafts(pending.value)
+      if (online) sessionStorage.setItem('drafts-' + self, JSON.stringify(pending.value))
+      else repository.saveDrafts(pending.value)
     } catch {
       notify('暂时无法保存草稿，请先复制正文')
     }
@@ -47,10 +51,10 @@ export const useEditor = defineStore('editor', () => {
   }
   function edit(e?: Entry, day = date.value, locked = false) {
     const row: Entry = e || {
-      id: crypto.randomUUID(),
+      id: identifier(),
       day,
       time: new Date().toTimeString().slice(0, 5),
-      author: 0,
+      author: self,
       title: '',
       projects: project.value >= 0 ? [project.value] : [],
       tags: [],
@@ -58,7 +62,7 @@ export const useEditor = defineStore('editor', () => {
       access: 'private',
       star: false,
     }
-    rendered.value = readOnly.value = locked || row.author !== 0 || (!!e && viewer.value !== 'self')
+    rendered.value = readOnly.value = locked || row.author !== self || (!!e && viewer.value !== 'self')
     // 新记录按日期和入口项目区分，已保存的记录按稳定 ID 暂存。
     draftKey.value = e ? row.id : 'new:' + day + ':' + project.value
     const source = { row, tags: row.tags.join(' ') }
@@ -68,14 +72,22 @@ export const useEditor = defineStore('editor', () => {
     textTags.value = data.tags
     show(readOnly.value ? '查看记录' : e ? '编辑记录' : '写记录')
   }
-  function save() {
+  async function save() {
     const e = editing.value
     if (readOnly.value || !e || !e.title.trim() || !e.body.trim() || !e.day) return
     e.tags = [...new Set(textTags.value.split(/[\s，,#]+/).filter(Boolean))]
-    replaceEntry(db.value, e)
+    if (online) {
+      if (!(await useWorkspace().commit('entry', { entry: e }))) return
+    } else replaceEntry(db.value, e)
     date.value = e.day
     discard()
-    notify(warning.value ? '记录仅在本次页面内有效' : '记录已保存在当前浏览器')
+    notify(
+      online
+        ? '记录已保存至服务器'
+        : warning.value
+          ? '记录仅在本次页面内有效'
+          : '记录已保存在当前浏览器',
+    )
   }
 
   return { pending, editing, textTags, rendered, readOnly, draftKey, initial, edit, save, discard }

@@ -3,4 +3,8 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
 import './styles/index.css'
-createApp(App).use(createPinia()).mount('#app')
+import Login from './app/Login.vue'
+import { online } from './stores/session'
+createApp(online ? Login : App)
+  .use(createPinia())
+  .mount('#app')

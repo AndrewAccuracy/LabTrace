@@ -1,2 +1,6 @@
 *
 !dist/index.html
+!server/*.mjs
+!src/domain/*.ts
+!src/features/ai/*.ts
+!package.json

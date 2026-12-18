@@ -18,10 +18,11 @@ watch(config, () => (saved.value = false), { deep: true })
   <div class="admin-columns">
     <form @submit.prevent="save">
       <div class="between">
-        <h2>AI 服务</h2>
+        <h2>AI 服务 · 演示</h2>
         <label class="flex"><input type="checkbox" v-model="config.enabled" />模拟启用</label>
       </div>
-      <label>兼容接口地址<input disabled value="https://example.invalid/v1" /></label>
+      <small>运行 npm run ai 并从本机服务打开，即可配置真实模型与额度。</small
+      ><label>兼容接口地址<input disabled value="https://example.invalid/v1" /></label>
       <label>API Key<input disabled placeholder="本地演示不接收真实密钥" /></label>
       <label>模型名称<input required v-model.trim="config.model" /></label>
       <h2>配额与单价</h2>

@@ -1,5 +1,7 @@
 <!-- 学生的发布历史。展开一周查看各版本反馈，点击记录只读查看快照。 -->
 <script setup lang="ts">
+import { self } from '../../stores/session'
+
 import { feedbackFor, people, add, weekNo } from '../../domain'
 import { md } from '../../shared/ui'
 import EntryRow from '../../shared/EntryRow.vue'
@@ -21,7 +23,9 @@ const { edit } = useEditor()
         <span v-if="feedbackFor(db, r).length" class="brand">　·　已批阅</span>
       </summary>
       <div
-        v-for="revision in db.reports.filter((v) => v.author === 0 && v.monday === r.monday).reverse()"
+        v-for="revision in db.reports
+          .filter((v) => v.author === self && v.monday === r.monday)
+          .reverse()"
         :key="revision.published"
       >
         <div class="teacher-note" v-for="feedback in feedbackFor(db, revision)" :key="feedback.teacher">

@@ -1,0 +1,147 @@
+/* 账号与平台布局。桌面收起侧栏后保留展开控件，移动端仅在抽屉关闭时展示入口。 */
+.login {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.login section {
+  width: min(100%, 414px);
+  padding: 32px 36px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-top: 4px solid var(--brand);
+  box-shadow: 0 16px 70px rgb(var(--shadow) / 8%);
+  border-radius: 16px;
+}
+.login section strong {
+  font-size: 24px;
+  color: var(--brand);
+}
+.login .desk-art {
+  display: block;
+  width: 80%;
+  margin: 20px auto;
+}
+.login h1 {
+  font-size: 30px;
+  margin-bottom: 22px;
+}
+.login label {
+  display: grid;
+  gap: 7px;
+}
+.login input {
+  padding: 12px;
+}
+.login button {
+  margin-top: 10px;
+  min-height: 44px;
+}
+.app .sheet .dialog-heading {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 3;
+  padding-block: 15px;
+  border-bottom: 1px solid var(--edge);
+}
+.app dialog .sheet {
+  padding-top: 0;
+}
+.dialog-heading .bare {
+  flex: none;
+}
+.account-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--edge);
+  padding: 14px 0;
+}
+.account-line .fill,
+.issued,
+.network section {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.account-line select {
+  width: auto;
+  max-width: 110px;
+}
+.issued {
+  display: grid;
+  gap: 8px;
+}
+.issued code {
+  user-select: all;
+}
+.graph-card input.desk-search,
+.admin input.desk-search {
+  width: min(100%, 320px);
+  margin: 0;
+}
+.network .row {
+  justify-content: flex-start;
+  text-align: left;
+}
+.network {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(185px, 1fr);
+  gap: 20px;
+  margin-block: 20px;
+}
+.network section {
+  max-height: 480px;
+  overflow: auto;
+}
+.network h3 {
+  margin: 12px 0;
+}
+.network svg {
+  width: 100%;
+  touch-action: none;
+  cursor: grab;
+  background: radial-gradient(var(--edge) 0.75px, transparent 1px) 0 0/20px 20px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+.network g[role] {
+  cursor: pointer;
+}
+.network g[role]:hover circle {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.network .empty {
+  padding: 42px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+@media (min-width: 1011px) {
+  .app:not(.menu) .open-menu,
+  .app:not(.menu) .open-menu + .divider {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .network {
+    grid-template-columns: 100%;
+  }
+  .network section {
+    max-height: 240px;
+  }
+  .account-line {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .account-line select {
+    max-width: 85px;
+  }
+  .login section {
+    padding: 24px;
+  }
+  .teacher .byline {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

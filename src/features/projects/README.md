@@ -6,6 +6,8 @@
 
 ## 代码入口
 
+三端版由创建者邀请，受邀成员登录后从「邀请 · 项目名」进入 [Participation.vue](Participation.vue) 接受或拒绝。接受后才可关联新记录。
+
 - [ProjectList.vue](ProjectList.vue) 显示项目列表。[CreateProject.vue](CreateProject.vue) 将创建者加入成员并打开新项目。
 - [ProjectTimeline.vue](ProjectTimeline.vue) 通过 `v-model` 切换读者，对传入的可见记录按项目和条件筛选，再按月份分组。`read` 打开记录，`back` 返回列表。
 

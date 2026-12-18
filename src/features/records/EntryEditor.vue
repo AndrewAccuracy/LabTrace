@@ -1,5 +1,7 @@
 <!-- 写记录、编辑与只读预览。入口统一调用 useEditor().edit，未保存内容按草稿键暂存。 -->
 <script setup lang="ts">
+import { online, self } from '../../stores/session'
+
 import { Star, Check } from 'lucide-vue-next'
 import { people } from '../../domain'
 import { access, md } from '../../shared/ui'
@@ -15,7 +17,13 @@ const { save, discard } = useEditor()
   <form v-if="editing" @submit.prevent="!readOnly && save()">
     <template v-if="!readOnly">
       <div class="between buffer">
-        <small>{{ pending[draftKey] ? '本地草稿 · 重新打开可继续编辑' : '修改会暂存在本机' }}</small
+        <small>{{
+          online
+            ? '保存前仅暂存在当前标签页'
+            : pending[draftKey]
+              ? '本地草稿 · 重新打开可继续编辑'
+              : '修改会暂存在本机'
+        }}</small
         ><button type="button" class="link" :disabled="!pending[draftKey]" @click="discard">
           丢弃草稿
         </button>
@@ -67,6 +75,7 @@ const { save, discard } = useEditor()
       <div class="flex wrapline">
         <label
           v-for="(p, i) in db.projects"
+          v-show="!online || p.people.includes(self)"
           class="option"
           :class="{ picked: editing.projects.includes(i) }"
         >
@@ -75,7 +84,8 @@ const { save, discard } = useEditor()
       </div>
       <input v-model="textTags" placeholder="标签，用空格分隔" />
       <small
-        >保存后仅本人看到改动，主动发布周报后才会分享。收窄可见范围会立即隐藏旧版中对应的内容。</small
+        >用 [[记录标题]]
+        关联知识图谱中的其他笔记。保存后仅本人看到改动，主动发布周报后才会分享。收窄可见范围会立即隐藏旧版中对应的内容。</small
       >
       <button class="primary" :disabled="!editing.title.trim() || !editing.body.trim()">
         <Check />保存记录
